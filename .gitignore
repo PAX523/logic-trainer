@@ -7,6 +7,9 @@
 /.angular/
 .angular/
 
+# IDE files
+/.idea/
+
 # Node modules and dependency files
 /node_modules/
 

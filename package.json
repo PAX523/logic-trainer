@@ -1,0 +1,34 @@
+{
+  "name": "@pax523/logic-trainer",
+  "version": "0.0.1",
+  "private": false,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/elements": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.3"
+  },
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./dist/logic-trainer/browser/main.js",
+  "files": [
+    "dist/logic-trainer/browser/*.js",
+    "dist/logic-trainer/3rdpartylicenses.txt"
+  ]
+}
