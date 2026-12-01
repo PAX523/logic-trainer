@@ -88,10 +88,10 @@ describe('PlayerGuess', () => {
         expect(sut.feedback).toEqual([HintColors.COLOR]);
 
         sut = new PlayerGuess([CodeColors.RED, CodeColors.RED, CodeColors.BLUE, CodeColors.BLUE], code);
-        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION]);
+        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
 
         sut = new PlayerGuess([CodeColors.RED, CodeColors.RED, CodeColors.RED, CodeColors.RED], code);
-        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
+        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION]);
     });
 
     it('guess correct', () => {

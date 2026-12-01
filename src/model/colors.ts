@@ -1,3 +1,5 @@
+import {noop} from 'rxjs';
+
 export enum CodeColors {
     RED = '#F00',
     GREEN = '#08b900',
@@ -40,6 +42,9 @@ export class CodeUtils {
     static getHintColors(guess: CodeColors[], code: CodeColors[]) {
         const result = [] as HintColors[];
 
+        // find: code and position matches
+        const remainingCodes = [] as CodeColors[];
+        const remainingGuessCodes = [] as CodeColors[];
         const endIndex = Math.max(guess.length, code.length);
         for (let i = 0; i < endIndex; i++) {
             const guessed = i < guess.length ? guess[i] : undefined;
@@ -47,7 +52,18 @@ export class CodeUtils {
 
             if (guessed === real) {
                 result.splice(0, 0, HintColors.COLOR_AND_POSITION);
-            } else if (guessed && code.includes(guessed)) {
+            } else {
+                real ? remainingCodes.push(real) : noop();
+                guessed ? remainingGuessCodes.push(guessed) : noop();
+            }
+        }
+
+        // find: only code matches (position doesn't)
+        for (let i = 0; i < remainingGuessCodes.length; i++) {
+            const guessed = remainingGuessCodes[i];
+            if (remainingCodes.includes(guessed)) {
+                let found = remainingCodes.indexOf(guessed);
+                found !== -1 ? remainingCodes.splice(found, 1) : noop()
                 result.push(HintColors.COLOR);
             }
         }
