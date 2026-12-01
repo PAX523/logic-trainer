@@ -36,4 +36,22 @@ export class CodeUtils {
     private static randomNumber(minInclusive: number, maxExclusive: number) {
         return Math.floor(Math.random() * (maxExclusive - minInclusive)) + minInclusive;
     }
+
+    static getHintColors(guess: (CodeColors)[], code: (CodeColors)[]) {
+        const result = [] as HintColors[];
+
+        const endIndex = Math.max(guess.length, code.length);
+        for (let i = 0; i < endIndex; i++) {
+            const guessed = i < guess.length ? guess[i] : undefined;
+            const real = i < code.length ? code[i] : undefined;
+
+            if (guessed === real) {
+                result.splice(0, 0, HintColors.COLOR_AND_POSITION);
+            } else if (guessed && code.includes(guessed)) {
+                result.push(HintColors.COLOR);
+            }
+        }
+
+        return result;
+    }
 }

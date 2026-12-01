@@ -1,10 +1,94 @@
 import {describe, expect, it} from 'vitest';
-import {GameState} from './game-state';
+import {GameState, PlayerGuess} from './game-state';
+import {CodeColors, HintColors} from './colors';
 
 describe('GameState', () => {
     it('create empty', () => {
         const sut = new GameState();
         expect(sut).not.toBeUndefined();
-        expect(sut.code?.length).toEqual(GameState.CODE_LENGTH);
+        expect(sut.code?.length).toEqual(GameState.DEFAULT_CODE_LENGTH);
+        expect(sut.guesses?.length).toEqual(0);
+    });
+
+    it('add guesses', () => {
+        const sut = new GameState();
+
+        expect(sut.guesses?.length).toEqual(0);
+        expect(sut.maximumGuessesReached).toBeFalsy();
+
+        sut.addGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.BLUE]);
+        expect(sut.guesses?.length).toEqual(1);
+        expect(sut.maximumGuessesReached).toBeFalsy();
+
+        sut.addGuess([CodeColors.YELLOW, CodeColors.GREEN]);
+        expect(sut.guesses?.length).toEqual(2);
+        expect(sut.maximumGuessesReached).toBeFalsy();
+
+        sut.addGuess([CodeColors.YELLOW]);
+        sut.addGuess([CodeColors.GREEN]);
+        sut.addGuess([CodeColors.BLUE]);
+        sut.addGuess([CodeColors.CYAN]);
+        expect(sut.guesses?.length).toEqual(6);
+        expect(sut.maximumGuessesReached).toBeFalsy();
+
+        sut.addGuess([CodeColors.BLUE]);
+        expect(sut.guesses?.length).toEqual(7);
+        expect(sut.maximumGuessesReached).toBeTruthy();
+
+        sut.addGuess([CodeColors.RED]);
+        expect(sut.guesses?.length).toEqual(8);
+        expect(sut.maximumGuessesReached).toBeTruthy();
+    });
+
+    it('check guess correct', () => {
+        const sut = new GameState();
+
+        expect(sut.guesses?.length).toEqual(0);
+        expect(sut.codeDetected).toBeFalsy();
+
+        sut.addGuess([CodeColors.CYAN]);
+        expect(sut.guesses?.length).toEqual(1);
+        expect(sut.codeDetected).toBeFalsy();
+
+        sut.addGuess([CodeColors.RED]);
+        expect(sut.guesses?.length).toEqual(2);
+        expect(sut.codeDetected).toBeFalsy();
+
+        sut.addGuess(sut.code);
+        expect(sut.guesses?.length).toEqual(3);
+        expect(sut.codeDetected).toBeTruthy();
+
+        sut.addGuess([CodeColors.RED]);
+        expect(sut.guesses?.length).toEqual(4);
+        expect(sut.codeDetected).toBeTruthy();
+    });
+});
+
+describe('PlayerGuess', () => {
+    it('create a guess', () => {
+        let sut = new PlayerGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.BLUE], [CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN]);
+        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
+
+        sut = new PlayerGuess([CodeColors.YELLOW, CodeColors.GREEN], [CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN]);
+        expect(sut.feedback).toEqual([]);
+    });
+
+    it('guess correct', () => {
+        const code = [CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN];
+
+        let sut = new PlayerGuess([], code);
+        expect(sut.isCorrect).toBeFalsy();
+
+        sut = new PlayerGuess([CodeColors.GREEN, CodeColors.RED, CodeColors.CYAN], code);
+        expect(sut.isCorrect).toBeFalsy();
+
+        sut = new PlayerGuess([CodeColors.BLUE, CodeColors.RED], code);
+        expect(sut.isCorrect).toBeFalsy();
+
+        sut = new PlayerGuess([CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN], code);
+        expect(sut.isCorrect).toBeTruthy();
+
+        sut = new PlayerGuess([CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN, CodeColors.GREEN], code);
+        expect(sut.isCorrect).toBeTruthy();
     });
 });

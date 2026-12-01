@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {CodeColors, CodeUtils} from './colors';
+import {CodeColors, CodeUtils, HintColors} from './colors';
 
 describe('CodeUtils', () => {
     it('generate empty', () => {
@@ -23,5 +23,20 @@ describe('CodeUtils', () => {
         expect(CodeUtils.randomCode(2)?.length).toEqual(2);
         expect(CodeUtils.randomCode(totalColors)?.length).toEqual(totalColors);
         expect(CodeUtils.randomCode(totalColors + 1)?.length).toEqual(totalColors);
+    });
+
+    it('compute guess feedback', () => {
+        const code = [CodeColors.BLUE, CodeColors.CYAN, CodeColors.GREEN];
+
+        expect(CodeUtils.getHintColors([], [])?.length).toEqual(0);
+        expect(CodeUtils.getHintColors([], code)?.length).toEqual(0);
+
+        expect(CodeUtils.getHintColors([CodeColors.RED, CodeColors.YELLOW, CodeColors.YELLOW], code)?.length).toEqual(0);
+        expect(CodeUtils.getHintColors([CodeColors.GREEN, CodeColors.YELLOW, CodeColors.BLUE], code)).toEqual([HintColors.COLOR, HintColors.COLOR]);
+        expect(CodeUtils.getHintColors([CodeColors.RED, CodeColors.CYAN, CodeColors.YELLOW], code)).toEqual([HintColors.COLOR_AND_POSITION]);
+        expect(CodeUtils.getHintColors([CodeColors.GREEN, CodeColors.CYAN, CodeColors.BLUE], code)).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
+
+        expect(CodeUtils.getHintColors([CodeColors.CYAN], code)).toEqual([HintColors.COLOR]);
+        expect(CodeUtils.getHintColors([CodeColors.YELLOW, CodeColors.RED, CodeColors.YELLOW, CodeColors.BLUE, CodeColors.CYAN], code)).toEqual([HintColors.COLOR,HintColors.COLOR]);
     });
 });
