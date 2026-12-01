@@ -1,5 +1,5 @@
 import {GameState} from '../model/game-state';
-import {WorkflowController, GameEventListener} from '../event/event';
+import {GameEventListener, WorkflowController} from '../event/event';
 import {CodeColors} from '../model/colors';
 
 export class GameController implements WorkflowController {
@@ -11,6 +11,10 @@ export class GameController implements WorkflowController {
 
     set allowDuplicates(value: boolean) {
         this.state.allowDuplicates = value;
+    }
+
+    get lastGuess() {
+        return this.state.guesses?.length > 0 ? this.state.guesses[this.state.guesses.length - 1].guess : undefined;
     }
 
     constructor(codeLength = GameState.DEFAULT_CODE_LENGTH,

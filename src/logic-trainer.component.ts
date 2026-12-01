@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Output, ViewEncapsulation} from '@angular/core';
-import {CodeColors} from './model/colors';
+import {CodeColors, CodeUtils} from './model/colors';
 import {GameEventListener} from './event/event';
 import {GameController} from './controller/game-controller';
 
@@ -16,6 +16,8 @@ export class LogicTrainerComponent implements GameEventListener {
     @Output('game-won') readonly onWon = new EventEmitter<CodeColors[]>();
     @Output('game-lost') readonly onLost = new EventEmitter<CodeColors[]>();
 
+    private readonly codeLength = 4;
+
     protected get allowDuplicates() {
         return this.controller.allowDuplicates;
     }
@@ -24,7 +26,13 @@ export class LogicTrainerComponent implements GameEventListener {
         this.controller.allowDuplicates = value;
     }
 
-    private controller = new GameController(4, this.allowDuplicates, 7, this);
+    private readonly initialFirstGuess = CodeUtils.randomCode(this.codeLength, false);
+
+    private controller = new GameController(this.codeLength, false, 7, this);
+
+    protected get lastGuess() {
+        return this.controller.lastGuess || this.initialFirstGuess;
+    }
 
     started() {
         this.onStarted.emit();
