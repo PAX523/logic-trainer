@@ -17,7 +17,9 @@
         </div>
         <div class="code-inputs">
             @for (code of currentGuess; track $index) {
-                <span class="marble" [style.background-color]="code"></span>
+                <span class="marble"
+                      [style.background]="code"
+                      [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
             }
         </div>
         <div class="button">➤</div>

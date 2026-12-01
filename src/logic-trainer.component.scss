@@ -18,30 +18,41 @@
       display: flex;
       gap: .5em;
 
+      $marble-container-border: 1px dotted darkgray;
+      $marble-container-padding: .25em;
+      $marble-container-border-radius: .5em;
+
       .feedback {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         grid-template-rows: repeat(2, 1fr);
         grid-gap: .5em;
-        border: 1px solid darkgray;
-        padding: .25em;
-        border-radius: .25em;
+        border: $marble-container-border;
+        padding: $marble-container-padding;
+        border-radius: $marble-container-border-radius;
       }
 
       .code-inputs {
         display: flex;
         gap: .5em;
         align-items: center;
-        border: 1px solid darkgray;
-        padding: .25em;
-        border-radius: .25em;
+        border: $marble-container-border;
+        padding: $marble-container-padding;
+        border-radius: $marble-container-border-radius;
       }
+
+      $marble-basic-filter: drop-shadow(2px 4px 6px black);
 
       .marble {
         width: .75em;
         height: .75em;
         border-radius: 50%;
         cursor: pointer;
+        filter: $marble-basic-filter;
+      }
+
+      .marble:hover {
+        filter: $marble-basic-filter brightness(1.25);
       }
     }
 
