@@ -11,9 +11,9 @@ export class GameController implements WorkflowController {
 
     private readonly state: GameState;
 
-    constructor(private readonly codeLength = GameState.DEFAULT_CODE_LENGTH,
+    constructor(codeLength = GameState.DEFAULT_CODE_LENGTH,
                 allowDuplicates = false,
-                private readonly maximumGuesses = GameState.DEFAULT_MAX_GUESSES,
+                maximumGuesses = GameState.DEFAULT_MAX_GUESSES,
                 private readonly eventListener: GameEventListener) {
         this.state = new GameState(codeLength, this._allowDuplicates = allowDuplicates, maximumGuesses);
     }
@@ -28,9 +28,9 @@ export class GameController implements WorkflowController {
         this.eventListener.guessMade(guess);
 
         if (this.state.codeDetected) {
-            this.eventListener.won(this.state.code);
+            this.eventListener.finishedAsWon(this.state.code);
         } else if (this.state.maximumGuessesReached) {
-            this.eventListener.lost(this.state.code);
+            this.eventListener.finishedAsLost(this.state.code);
         }
     }
 

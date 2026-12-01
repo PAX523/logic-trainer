@@ -13,7 +13,7 @@ export interface GameEventListener {
 
     guessMade(guess: CodeColors[]): void;
 
-    won(code: CodeColors[]): void;
+    finishedAsWon(code: CodeColors[]): void;
 
-    lost(code: CodeColors[]): void;
+    finishedAsLost(code: CodeColors[]): void;
 }

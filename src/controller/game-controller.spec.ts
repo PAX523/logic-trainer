@@ -88,11 +88,11 @@ class GameListenerMock implements GameEventListener {
         this.guesses++;
     }
 
-    won(code: CodeColors[]): void {
+    finishedAsWon(code: CodeColors[]): void {
         this.wins++;
     }
 
-    lost(code: CodeColors[]): void {
+    finishedAsLost(code: CodeColors[]): void {
         this.losses++;
     }
 }
