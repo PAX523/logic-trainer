@@ -37,7 +37,7 @@ export class CodeUtils {
         return Math.floor(Math.random() * (maxExclusive - minInclusive)) + minInclusive;
     }
 
-    static getHintColors(guess: (CodeColors)[], code: (CodeColors)[]) {
+    static getHintColors(guess: CodeColors[], code: CodeColors[]) {
         const result = [] as HintColors[];
 
         const endIndex = Math.max(guess.length, code.length);
