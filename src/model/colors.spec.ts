@@ -14,15 +14,26 @@ describe('CodeUtils', () => {
         expect(CodeUtils.randomCode(2, true)?.length).toEqual(2);
         expect(CodeUtils.randomCode(totalColors, true)?.length).toEqual(totalColors);
         expect(CodeUtils.randomCode(totalColors + 1, true)?.length).toEqual(totalColors);
+        expect(CodeUtils.randomCode(totalColors + 2, true)?.length).toEqual(totalColors);
     });
 
     it('generate random without repetitions', () => {
         const totalColors = Object.values(CodeColors).length;
+        const expectNoRepetitions = (colors: CodeColors[], length: number) => {
+            expect(colors?.length).toEqual(length);
 
-        expect(CodeUtils.randomCode(1)?.length).toEqual(1);
-        expect(CodeUtils.randomCode(2)?.length).toEqual(2);
-        expect(CodeUtils.randomCode(totalColors)?.length).toEqual(totalColors);
-        expect(CodeUtils.randomCode(totalColors + 1)?.length).toEqual(totalColors);
+            const found = new Set<CodeColors>();
+            colors.forEach(color => {
+                expect(found.has(color)).toBeFalsy();
+                found.add(color);
+            });
+        }
+
+        expectNoRepetitions(CodeUtils.randomCode(1), 1);
+        expectNoRepetitions(CodeUtils.randomCode(2), 2);
+        expectNoRepetitions(CodeUtils.randomCode(totalColors), totalColors);
+        expectNoRepetitions(CodeUtils.randomCode(totalColors + 1), totalColors);
+        expectNoRepetitions(CodeUtils.randomCode(totalColors + 2), totalColors);
     });
 
     it('compute guess feedback', () => {
@@ -37,6 +48,6 @@ describe('CodeUtils', () => {
         expect(CodeUtils.getHintColors([CodeColors.GREEN, CodeColors.CYAN, CodeColors.BLUE], code)).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
 
         expect(CodeUtils.getHintColors([CodeColors.CYAN], code)).toEqual([HintColors.COLOR]);
-        expect(CodeUtils.getHintColors([CodeColors.YELLOW, CodeColors.RED, CodeColors.YELLOW, CodeColors.BLUE, CodeColors.CYAN], code)).toEqual([HintColors.COLOR,HintColors.COLOR]);
+        expect(CodeUtils.getHintColors([CodeColors.YELLOW, CodeColors.RED, CodeColors.YELLOW, CodeColors.BLUE, CodeColors.CYAN], code)).toEqual([HintColors.COLOR, HintColors.COLOR]);
     });
 });

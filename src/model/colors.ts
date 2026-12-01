@@ -32,7 +32,16 @@ export class CodeUtils {
     }
 
     private static randomCodeWithoutRepetitions(length: number) {
-        return this.randomCodeWithRepetitions(length);
+        const result = [] as CodeColors[];
+        const pool = [...colors];
+
+        for (let i = 0; i < length && pool.length > 0; i++) {
+            const randomIndex = this.randomNumber(0, pool.length);
+            result.push(pool[randomIndex]);
+            pool.splice(randomIndex, 1);
+        }
+
+        return result;
     }
 
     private static randomNumber(minInclusive: number, maxExclusive: number) {
