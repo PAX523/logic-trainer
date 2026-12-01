@@ -11,7 +11,7 @@ describe('GameState', () => {
     });
 
     it('add guesses', () => {
-        const sut = new GameState();
+        const sut = new GameState(4, false, 7);
 
         expect(sut.guesses?.length).toEqual(0);
         expect(sut.maximumGuessesReached).toBeFalsy();
@@ -41,7 +41,7 @@ describe('GameState', () => {
     });
 
     it('check guess correct', () => {
-        const sut = new GameState();
+        const sut = new GameState(4, false, 7);
 
         expect(sut.guesses?.length).toEqual(0);
         expect(sut.codeDetected).toBeFalsy();
