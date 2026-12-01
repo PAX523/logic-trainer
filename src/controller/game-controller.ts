@@ -3,19 +3,21 @@ import {WorkflowController, GameEventListener} from '../event/event';
 import {CodeColors} from '../model/colors';
 
 export class GameController implements WorkflowController {
-    private _allowDuplicates = false
+    private readonly state: GameState;
 
-    set allowDuplicates(value: boolean) {
-        this._allowDuplicates = value;
+    get allowDuplicates() {
+        return this.state.allowDuplicates;
     }
 
-    private readonly state: GameState;
+    set allowDuplicates(value: boolean) {
+        this.state.allowDuplicates = value;
+    }
 
     constructor(codeLength = GameState.DEFAULT_CODE_LENGTH,
                 allowDuplicates = false,
                 maximumGuesses = GameState.DEFAULT_MAX_GUESSES,
                 private readonly eventListener: GameEventListener) {
-        this.state = new GameState(codeLength, this._allowDuplicates = allowDuplicates, maximumGuesses);
+        this.state = new GameState(codeLength, allowDuplicates, maximumGuesses);
     }
 
     restart() {

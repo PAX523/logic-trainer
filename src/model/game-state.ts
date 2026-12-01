@@ -25,9 +25,9 @@ export class GameState {
         return this.guesses.some(guess => guess.isCorrect);
     }
 
-    constructor(private readonly codeLength = GameState.DEFAULT_CODE_LENGTH,
-                private readonly allowDuplicates = false,
-                private readonly maximumGuesses = GameState.DEFAULT_MAX_GUESSES) {
+    constructor(public codeLength = GameState.DEFAULT_CODE_LENGTH,
+                public allowDuplicates = false,
+                public maximumGuesses = GameState.DEFAULT_MAX_GUESSES) {
         this.restart();
     }
 
