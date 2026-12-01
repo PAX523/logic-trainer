@@ -28,7 +28,7 @@
   "license": "Apache-2.0",
   "exports": "./dist/logic-trainer/browser/main.js",
   "files": [
-    "dist/logic-trainer/browser/*.js",
+    "dist/logic-trainer/browser/",
     "dist/logic-trainer/3rdpartylicenses.txt"
   ]
 }
