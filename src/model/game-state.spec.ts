@@ -66,11 +66,32 @@ describe('GameState', () => {
 
 describe('PlayerGuess', () => {
     it('create a guess', () => {
-        let sut = new PlayerGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.BLUE], [CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN]);
+        // no duplicates
+        let code = [CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN];
+
+        let sut = new PlayerGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.BLUE], code);
         expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
 
-        sut = new PlayerGuess([CodeColors.YELLOW, CodeColors.GREEN], [CodeColors.BLUE, CodeColors.RED, CodeColors.CYAN]);
+        sut = new PlayerGuess([CodeColors.YELLOW, CodeColors.GREEN], code);
         expect(sut.feedback).toEqual([]);
+
+        // with duplicates
+        code = [CodeColors.BLUE, CodeColors.RED, CodeColors.BLUE, CodeColors.RED];
+
+        sut = new PlayerGuess([CodeColors.RED, CodeColors.BLUE, CodeColors.RED, CodeColors.BLUE], code);
+        expect(sut.feedback).toEqual([HintColors.COLOR, HintColors.COLOR, HintColors.COLOR, HintColors.COLOR]);
+
+        sut = new PlayerGuess([CodeColors.BLUE, CodeColors.YELLOW, CodeColors.BLUE, CodeColors.CYAN], code);
+        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION]);
+
+        sut = new PlayerGuess([CodeColors.RED, CodeColors.YELLOW, CodeColors.GREEN, CodeColors.CYAN], code);
+        expect(sut.feedback).toEqual([HintColors.COLOR]);
+
+        sut = new PlayerGuess([CodeColors.RED, CodeColors.RED, CodeColors.BLUE, CodeColors.BLUE], code);
+        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION]);
+
+        sut = new PlayerGuess([CodeColors.RED, CodeColors.RED, CodeColors.RED, CodeColors.RED], code);
+        expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
     });
 
     it('guess correct', () => {
