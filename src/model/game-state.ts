@@ -37,7 +37,7 @@ export class GameState {
     }
 
     addGuess(guess: CodeColors[]) {
-        this._guesses.push(new PlayerGuess(guess, this.code));
+        this._guesses.push(new PlayerGuess([...guess], this.code));
     }
 }
 

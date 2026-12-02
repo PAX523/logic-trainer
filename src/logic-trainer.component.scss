@@ -9,6 +9,40 @@ $marble-size: .75em;
   display: inline-block;
 
   .content {
+    .marble {
+      width: $marble-size;
+      height: $marble-size;
+      border-radius: 50%;
+      cursor: pointer;
+      filter: $marble-basic-filter;
+    }
+
+    .marble:hover {
+      filter: $marble-basic-filter brightness(1.25);
+    }
+
+    .small-button {
+      font-size: $marble-size;
+    }
+
+    .button, .small-button {
+      align-content: center;
+      user-select: none;
+    }
+
+    .button:hover, .small-button:hover {
+      filter: opacity(.5);
+      cursor: pointer;
+
+      > * {
+        cursor: pointer;
+      }
+    }
+
+    .button:active, .small-button:active {
+      filter: blur(1px);
+    }
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -25,12 +59,13 @@ $marble-size: .75em;
       padding: 0.25em;
       width: 100%;
 
-      .reload-button {
+      .button {
         font-size: 1.5em;
       }
 
       label {
         font-size: x-small;
+        font-weight: bold;
       }
 
       .check-box-button {
@@ -95,7 +130,7 @@ $marble-size: .75em;
       width: 100%;
       font-weight: bold;
 
-      .message{
+      .message {
         filter: drop-shadow(.5em 0 .5em black);
       }
 
@@ -104,40 +139,6 @@ $marble-size: .75em;
         align-items: center;
         gap: 0 $grid-gap;
       }
-    }
-
-    .marble {
-      width: $marble-size;
-      height: $marble-size;
-      border-radius: 50%;
-      cursor: pointer;
-      filter: $marble-basic-filter;
-    }
-
-    .marble:hover {
-      filter: $marble-basic-filter brightness(1.25);
-    }
-
-    .small-button {
-      font-size: $marble-size;
-    }
-
-    .button, .small-button {
-      align-content: center;
-      user-select: none;
-    }
-
-    .button:hover, .small-button:hover {
-      filter: opacity(.5);
-      cursor: pointer;
-
-      > * {
-        cursor: pointer;
-      }
-    }
-
-    .button:active, .small-button:active {
-      filter: blur(1px);
     }
   }
 }

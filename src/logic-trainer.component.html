@@ -1,6 +1,7 @@
 <span class="content">
     <div class="button-panel">
-        <div class="button reload-button" (click)="restartGame()">⟳</div>
+        <div class="button" (click)="openProjectWebsite()">{{ characterForInfo }}</div>
+        <div class="button" (click)="restartGame()">{{ characterForReload }}</div>
         <span class="button check-box-button">
             <input #allowDuplicatesInput id="allowDuplicatesInput" type="checkbox" (change)="allowDuplicates = allowDuplicatesInput.checked">
             <label for="allowDuplicatesInput">Allow duplicates</label>
@@ -20,7 +21,7 @@
                 </div>
 
                 <div class="previous-code">
-                    @for (code of userGuess; track $index) {
+                    @for (code of guess.guess; track $index) {
                         <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
                     }
                 </div>

@@ -1,10 +1,10 @@
-# LOGIC TRAINER
-Represents an old game which was published under different names: LOGIC TRAINER, Mastermind, CodeBreaker. One variant used to be published at the 
+# LOGICTRAINER
+Represents an old game which was published under different names: LOGICTRAINER, Mastermind, CodeBreaker. One variant used to be published at the 
 time of the German Democratic Republic (GDR). See: https://www.ddr-museum.de/de/objects/1018340
 
-![Photograph of a privately owned LOGIC TRAINER game](picture.jpg "LOGIC TRAINER game")  
+![Photograph of a privately owned LOGICTRAINER game](picture.jpg "LOGICTRAINER game")  
 
-*Photograph of a privately owned LOGIC TRAINER game. This project is independent and is not affiliated with the original manufacturer or the DDR 
+*Photograph of a privately owned LOGICTRAINER game. This project is independent and is not affiliated with the original manufacturer or the DDR 
 Museum.*
 
 The Apache-2.0 license applies to this project's source code. It does not grant rights to third-party names, trademarks, logos, packaging artwork, or 

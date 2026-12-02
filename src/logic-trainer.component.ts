@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, EventEmitter, Output, ViewEncapsulation} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DOCUMENT, EventEmitter, inject, Output, ViewEncapsulation} from '@angular/core';
 import {CodeColors, CodeUtils} from './model/colors';
 import {GameEventListener} from './event/event';
 import {GameController} from './controller/game-controller';
@@ -11,6 +11,8 @@ import {GameController} from './controller/game-controller';
     styleUrl: './logic-trainer.component.scss',
 })
 export class LogicTrainerComponent implements GameEventListener {
+    public static readonly WEBSITE = 'https://github.com/PAX523/logic-trainer';
+
     @Output('game-started') readonly onStarted = new EventEmitter<void>();
     @Output('game-code-guess-made') readonly onGuessMade = new EventEmitter<CodeColors[]>();
     @Output('game-won') readonly onWon = new EventEmitter<CodeColors[]>();
@@ -20,11 +22,17 @@ export class LogicTrainerComponent implements GameEventListener {
 
     protected readonly maximumGuesses = 7;
 
+    protected readonly characterForInfo = '🛈';
+
+    protected readonly characterForReload = '⟳';
+
     protected readonly characterForSubmit = '↩';
 
     protected readonly characterForPrevious = '▲';
 
     protected readonly characterForNext = '▼';
+
+    private readonly document = inject(DOCUMENT);
 
     protected get allowDuplicates() {
         return this.controller.allowDuplicates;
@@ -64,6 +72,14 @@ export class LogicTrainerComponent implements GameEventListener {
         const extra = this.gameEnded ? 0 : 1;
         const remaining = Math.max(0, this.maximumGuesses - this.controller.previousGuesses.length - extra);
         return Array.from({length: remaining}, (_, index) => index);
+    }
+
+    protected openProjectWebsite() {
+        const url = LogicTrainerComponent.WEBSITE;
+        const link = this.document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.click();
     }
 
     protected restartGame() {
