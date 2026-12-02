@@ -16,7 +16,7 @@ describe('GameState', () => {
         expect(sut.guesses?.length).toEqual(0);
         expect(sut.maximumGuessesReached).toBeFalsy();
 
-        sut.addGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.BEIGE]);
+        sut.addGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.PURPLE]);
         expect(sut.guesses?.length).toEqual(1);
         expect(sut.maximumGuessesReached).toBeFalsy();
 
@@ -26,12 +26,12 @@ describe('GameState', () => {
 
         sut.addGuess([CodeColors.YELLOW]);
         sut.addGuess([CodeColors.GREEN]);
-        sut.addGuess([CodeColors.BEIGE]);
+        sut.addGuess([CodeColors.PURPLE]);
         sut.addGuess([CodeColors.CYAN]);
         expect(sut.guesses?.length).toEqual(6);
         expect(sut.maximumGuessesReached).toBeFalsy();
 
-        sut.addGuess([CodeColors.BEIGE]);
+        sut.addGuess([CodeColors.PURPLE]);
         expect(sut.guesses?.length).toEqual(7);
         expect(sut.maximumGuessesReached).toBeTruthy();
 
@@ -67,27 +67,27 @@ describe('GameState', () => {
 describe('PlayerGuess', () => {
     it('create a guess', () => {
         // no duplicates
-        let code = [CodeColors.BEIGE, CodeColors.RED, CodeColors.CYAN];
+        let code = [CodeColors.PURPLE, CodeColors.RED, CodeColors.CYAN];
 
-        let sut = new PlayerGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.BEIGE], code);
+        let sut = new PlayerGuess([CodeColors.CYAN, CodeColors.RED, CodeColors.PURPLE], code);
         expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
 
         sut = new PlayerGuess([CodeColors.YELLOW, CodeColors.GREEN], code);
         expect(sut.feedback).toEqual([]);
 
         // with duplicates
-        code = [CodeColors.BEIGE, CodeColors.RED, CodeColors.BEIGE, CodeColors.RED];
+        code = [CodeColors.PURPLE, CodeColors.RED, CodeColors.PURPLE, CodeColors.RED];
 
-        sut = new PlayerGuess([CodeColors.RED, CodeColors.BEIGE, CodeColors.RED, CodeColors.BEIGE], code);
+        sut = new PlayerGuess([CodeColors.RED, CodeColors.PURPLE, CodeColors.RED, CodeColors.PURPLE], code);
         expect(sut.feedback).toEqual([HintColors.COLOR, HintColors.COLOR, HintColors.COLOR, HintColors.COLOR]);
 
-        sut = new PlayerGuess([CodeColors.BEIGE, CodeColors.YELLOW, CodeColors.BEIGE, CodeColors.CYAN], code);
+        sut = new PlayerGuess([CodeColors.PURPLE, CodeColors.YELLOW, CodeColors.PURPLE, CodeColors.CYAN], code);
         expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION]);
 
         sut = new PlayerGuess([CodeColors.RED, CodeColors.YELLOW, CodeColors.GREEN, CodeColors.CYAN], code);
         expect(sut.feedback).toEqual([HintColors.COLOR]);
 
-        sut = new PlayerGuess([CodeColors.RED, CodeColors.RED, CodeColors.BEIGE, CodeColors.BEIGE], code);
+        sut = new PlayerGuess([CodeColors.RED, CodeColors.RED, CodeColors.PURPLE, CodeColors.PURPLE], code);
         expect(sut.feedback).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
 
         sut = new PlayerGuess([CodeColors.RED, CodeColors.RED, CodeColors.RED, CodeColors.RED], code);
@@ -95,7 +95,7 @@ describe('PlayerGuess', () => {
     });
 
     it('guess correct', () => {
-        const code = [CodeColors.BEIGE, CodeColors.RED, CodeColors.CYAN];
+        const code = [CodeColors.PURPLE, CodeColors.RED, CodeColors.CYAN];
 
         let sut = new PlayerGuess([], code);
         expect(sut.isCorrect).toBeFalsy();
@@ -103,13 +103,13 @@ describe('PlayerGuess', () => {
         sut = new PlayerGuess([CodeColors.GREEN, CodeColors.RED, CodeColors.CYAN], code);
         expect(sut.isCorrect).toBeFalsy();
 
-        sut = new PlayerGuess([CodeColors.BEIGE, CodeColors.RED], code);
+        sut = new PlayerGuess([CodeColors.PURPLE, CodeColors.RED], code);
         expect(sut.isCorrect).toBeFalsy();
 
-        sut = new PlayerGuess([CodeColors.BEIGE, CodeColors.RED, CodeColors.CYAN], code);
+        sut = new PlayerGuess([CodeColors.PURPLE, CodeColors.RED, CodeColors.CYAN], code);
         expect(sut.isCorrect).toBeTruthy();
 
-        sut = new PlayerGuess([CodeColors.BEIGE, CodeColors.RED, CodeColors.CYAN, CodeColors.GREEN], code);
+        sut = new PlayerGuess([CodeColors.PURPLE, CodeColors.RED, CodeColors.CYAN, CodeColors.GREEN], code);
         expect(sut.isCorrect).toBeTruthy();
     });
 });

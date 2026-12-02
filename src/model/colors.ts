@@ -2,11 +2,11 @@ import {noop} from 'rxjs';
 
 export enum CodeColors {
     RED = '#F00',
-    GREEN = '#08b900',
+    GREEN = '#75FA61',
     YELLOW = '#FF0',
     BROWN = '#A87C66',
     CYAN = '#0FF',
-    BEIGE = '#F5DEB3',
+    PURPLE = '#EE8AF8',
 }
 
 const colors = Object.values(CodeColors) as CodeColors[];

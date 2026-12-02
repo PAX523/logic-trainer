@@ -70,21 +70,15 @@
     </div>
 
     <!-- display when game ended-->
-    @if (gameLost) {
-        <div class="status-bar">
-            <span class="message">Game lost:</span>
+    <div class="status-bar" (click)="restartGame()">
+        <span class="message" [style.visibility]="!gameEnded ? 'hidden' : 'visible'">{{ gameLost ? 'Game lost:' : 'Game won!' }}</span>
 
-            <div class="row">
-                @for (code of correctCode; track $index) {
-                    <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
-                }
-            </div>
+        <div class="row marble-height" [style.visibility]="!gameEnded ? 'hidden': 'visible'">
+            @for (code of correctCode; track $index) {
+                <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
+            }
         </div>
-    } @else if (gameWon) {
-        <div class="status-bar">
-            <span class="message">Game won!</span>
-        </div>
-    }
+    </div>
 
     <div class="debug-status-bar" style="display: none">
         <div class="row">

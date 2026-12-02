@@ -4,17 +4,27 @@ $marble-container-border: 1px dotted darkgray;
 $marble-container-border-radius: .5em;
 $marble-container-padding: .25em;
 $marble-size: .75em;
+$panel-border: 2px solid whitesmoke;
 
 :host {
   display: inline-block;
 
   .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .marble-height {
+      height: $marble-size;
+    }
+
     .marble {
       width: $marble-size;
       height: $marble-size;
       border-radius: 50%;
       cursor: pointer;
       filter: $marble-basic-filter;
+      user-select: none;
     }
 
     .marble:hover {
@@ -43,17 +53,12 @@ $marble-size: .75em;
       filter: blur(1px);
     }
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: .25em;
-
     .button-panel {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: $grid-gap;
-      border: 1px dashed black;
+      border: $panel-border;
       border-radius: 0.5em;
       margin-bottom: 0.5em;
       padding: 0.25em;
@@ -119,7 +124,7 @@ $marble-size: .75em;
       flex-direction: column;
       gap: .1em 0;
       align-items: center;
-      border: 1px dashed black;
+      border: $panel-border;
       border-radius: 0.5em;
       margin-top: 0.5em;
       padding: 0.25em;
