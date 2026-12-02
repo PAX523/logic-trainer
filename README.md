@@ -74,13 +74,13 @@ For a plain HTML site, copy the built `main.js` to your site and serve it as a m
 </script>
 ```
 
+## Test the deployment
+
+ - Build the package: `npx run build`
+ - Start a local web server: `npx http-server ./dist/logic-trainer/browser -p 8080`
+
 ## Pack and publish
 
  - Run `npm pack` to build the component and create a tarball you can install in a consumer project. The browser entry point is  
    `dist/logic-trainer/browser/main.js` and includes the Angular runtime.
  - For publishing, sign in with `npm login` if needed, then run `npm publish --access public`
-
-## Test the deployment
-
- - Build the package: `npx run build`
- - Start a local web server: `npx http-server ./dist/logic-trainer/browser -p 8080`
