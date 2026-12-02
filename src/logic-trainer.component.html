@@ -71,7 +71,7 @@
 
     <!-- display when game ended-->
     <div class="status-bar" (click)="restartGame()">
-        <span class="message" [style.visibility]="!gameEnded ? 'hidden' : 'visible'">{{ gameLost ? 'Game lost:' : 'Game won!' }}</span>
+        <span class="message" [style.visibility]="!gameEnded ? 'hidden' : 'visible'">{{ gameLost ? '😭 Game lost:' : '🥳 Game won!' }}</span>
 
         <div class="row marble-height" [style.visibility]="!gameEnded ? 'hidden': 'visible'">
             @for (code of correctCode; track $index) {
