@@ -91,7 +91,7 @@ $panel-border: 2px solid whitesmoke;
           grid-template-columns: repeat(2, 1fr);
           grid-template-rows: repeat(2, 1fr);
           grid-gap: $grid-gap;
-          border: $marble-container-border;
+          border: $panel-border;
           padding: $marble-container-padding;
           border-radius: $marble-container-border-radius;
         }
@@ -101,7 +101,7 @@ $panel-border: 2px solid whitesmoke;
           grid-template-columns: repeat(4, 1fr);
           gap: $grid-gap;
           align-items: center;
-          border: $marble-container-border;
+          border: $panel-border;
           padding: $marble-container-padding;
           border-radius: $marble-container-border-radius;
         }
@@ -112,7 +112,7 @@ $panel-border: 2px solid whitesmoke;
           gap: 0 $grid-gap;
           justify-items: center;
           align-items: center;
-          border: $marble-container-border;
+          border: $panel-border;
           padding: $marble-container-padding;
           border-radius: $marble-container-border-radius;
         }
