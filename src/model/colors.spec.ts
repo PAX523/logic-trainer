@@ -37,17 +37,17 @@ describe('CodeUtils', () => {
     });
 
     it('compute guess feedback', () => {
-        const code = [CodeColors.BLUE, CodeColors.CYAN, CodeColors.GREEN];
+        const code = [CodeColors.BEIGE, CodeColors.CYAN, CodeColors.GREEN];
 
         expect(CodeUtils.getHintColors([], [])?.length).toEqual(0);
         expect(CodeUtils.getHintColors([], code)?.length).toEqual(0);
 
         expect(CodeUtils.getHintColors([CodeColors.RED, CodeColors.YELLOW, CodeColors.YELLOW], code)?.length).toEqual(0);
-        expect(CodeUtils.getHintColors([CodeColors.GREEN, CodeColors.YELLOW, CodeColors.BLUE], code)).toEqual([HintColors.COLOR, HintColors.COLOR]);
+        expect(CodeUtils.getHintColors([CodeColors.GREEN, CodeColors.YELLOW, CodeColors.BEIGE], code)).toEqual([HintColors.COLOR, HintColors.COLOR]);
         expect(CodeUtils.getHintColors([CodeColors.RED, CodeColors.CYAN, CodeColors.YELLOW], code)).toEqual([HintColors.COLOR_AND_POSITION]);
-        expect(CodeUtils.getHintColors([CodeColors.GREEN, CodeColors.CYAN, CodeColors.BLUE], code)).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
+        expect(CodeUtils.getHintColors([CodeColors.GREEN, CodeColors.CYAN, CodeColors.BEIGE], code)).toEqual([HintColors.COLOR_AND_POSITION, HintColors.COLOR, HintColors.COLOR]);
 
         expect(CodeUtils.getHintColors([CodeColors.CYAN], code)).toEqual([HintColors.COLOR]);
-        expect(CodeUtils.getHintColors([CodeColors.YELLOW, CodeColors.RED, CodeColors.YELLOW, CodeColors.BLUE, CodeColors.CYAN], code)).toEqual([HintColors.COLOR, HintColors.COLOR]);
+        expect(CodeUtils.getHintColors([CodeColors.YELLOW, CodeColors.RED, CodeColors.YELLOW, CodeColors.BEIGE, CodeColors.CYAN], code)).toEqual([HintColors.COLOR, HintColors.COLOR]);
     });
 });
