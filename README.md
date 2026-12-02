@@ -2,8 +2,7 @@
 Represents an old game which was published under different names: LOGICTRAINER, Mastermind, CodeBreaker. One variant used to be published at the 
 time of the German Democratic Republic (GDR). See: https://www.ddr-museum.de/de/objects/1018340
 
-![Photograph of a privately owned LOGICTRAINER game](picture.jpg "LOGICTRAINER game")  
-
+![Photograph of a privately owned LOGICTRAINER game](picture.png "LOGICTRAINER game")  
 *Photograph of a privately owned LOGICTRAINER game. This project is independent and is not affiliated with the original manufacturer or the DDR 
 Museum.*
 
