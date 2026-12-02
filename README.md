@@ -2,6 +2,8 @@
 Represents an old game which was published under different names: LOGICT RAINER, Mastermind, CodeBreaker. One variant used to be published at the 
 time of the German Democratic Republic (GDR). See: https://www.ddr-museum.de/de/objects/1018340
 
+**Demo application:** https://pax523.github.io/logic-trainer/
+
 Goal of the game is to guess a secret code with a limitted number of trials and limitted number of feedbacks for each trial. Feedback is expressed by 
 black and white pins:
  - Black pin: correct color in correct position
