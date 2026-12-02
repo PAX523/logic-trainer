@@ -15,7 +15,7 @@ import packageJson from '../package.json';
     },
 })
 export class LogicTrainerComponent implements GameEventListener {
-    static readonly WEBSITE = 'https://github.com/PAX523/logic-trainer';
+    static readonly WEBSITE = packageJson.homepage;
 
     readonly version = packageJson.version;
 

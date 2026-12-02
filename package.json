@@ -1,9 +1,13 @@
 {
   "name": "@pax523/logic-trainer",
+  "author": "Andreas \"PAX\" Lück",
+  "description": "Web component implementation for the board game: LOGIC TRAINER",
+  "homepage": "https://github.com/PAX523/logic-trainer",
   "version": "0.0.1",
   "private": false,
   "scripts": {
     "ng": "ng",
+    "test": "vitest",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
