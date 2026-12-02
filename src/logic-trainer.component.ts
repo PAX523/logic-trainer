@@ -34,10 +34,6 @@ export class LogicTrainerComponent implements GameEventListener {
 
     protected readonly characterForSubmit = '↩';
 
-    protected readonly characterForPrevious = '▲';
-
-    protected readonly characterForNext = '▼';
-
     private readonly document = inject(DOCUMENT);
 
     protected get allowDuplicates() {
@@ -92,20 +88,11 @@ export class LogicTrainerComponent implements GameEventListener {
         this.controller.restart();
     }
 
-    protected previousColor(index: number) {
-        this.changeColor(index, true);
-    }
-
     protected nextColor(index: number) {
-        this.changeColor(index, false);
-    }
-
-    private changeColor(index: number, previousElseNext: boolean) {
         const colors = Object.values(CodeColors) as CodeColors[]
         const currentColor = this._currentGuess[index];
         const currentColorIndex = colors.indexOf(currentColor);
-        const incrementor = previousElseNext ? -1 : 1;
-        const newColorIndex = (currentColorIndex + incrementor + colors.length) % colors.length;
+        const newColorIndex = (currentColorIndex + 1 + colors.length) % colors.length;
 
         this._currentGuess[index] = colors[newColorIndex];
     }
