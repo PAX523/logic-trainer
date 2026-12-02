@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component, DOCUMENT, EventEmitter, inject, Outp
 import {CodeColors, CodeUtils} from './model/colors';
 import {GameEventListener} from './event/event';
 import {GameController} from './controller/game-controller';
+import packageJson from '../package.json';
 
 @Component({
     selector: 'app-logic-trainer',
@@ -9,9 +10,14 @@ import {GameController} from './controller/game-controller';
     changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './logic-trainer.component.html',
     styleUrl: './logic-trainer.component.scss',
+    host: {
+        '[attr.data-app-version]': 'version'
+    },
 })
 export class LogicTrainerComponent implements GameEventListener {
-    public static readonly WEBSITE = 'https://github.com/PAX523/logic-trainer';
+    static readonly WEBSITE = 'https://github.com/PAX523/logic-trainer';
+
+    readonly version = packageJson.version;
 
     @Output('game-started') readonly onStarted = new EventEmitter<void>();
     @Output('game-code-guess-made') readonly onGuessMade = new EventEmitter<CodeColors[]>();

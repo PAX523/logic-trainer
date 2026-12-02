@@ -44,7 +44,7 @@ export class GameState {
 export class PlayerGuess {
     private readonly codeLength: number;
 
-    public readonly feedback: HintColors[];
+    readonly feedback: HintColors[];
 
     constructor(public readonly guess: CodeColors[], code: CodeColors[]) {
         this.codeLength = code.length;

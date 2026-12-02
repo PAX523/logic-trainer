@@ -52,3 +52,8 @@ in a consumer project. The browser entry point is
 Before publishing, make sure `package.json` names the package
 `@pax523/logic-trainer`. Sign in with `npm login` if needed, then run
 `npm publish --access public`.
+
+## Test the deployment
+
+ - Build the package: `npx run build`
+ - Start a local web server: `npx http-server ./dist/logic-trainer/browser -p 8080`
