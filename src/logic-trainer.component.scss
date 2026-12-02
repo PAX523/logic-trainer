@@ -59,18 +59,15 @@ $marble-size: .75em;
       padding: 0.25em;
       width: 100%;
 
-      .button {
-        font-size: 1.5em;
-      }
-
       label {
-        font-size: x-small;
+        font-size: small;
         font-weight: bold;
       }
 
       .check-box-button {
         display: flex;
         align-items: center;
+        gap: 0 .1em
       }
     }
 

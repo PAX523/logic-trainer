@@ -1,19 +1,25 @@
-# LOGICTRAINER
-Represents an old game which was published under different names: LOGICTRAINER, Mastermind, CodeBreaker. One variant used to be published at the 
+# LOGIC TRAINER
+Represents an old game which was published under different names: LOGICT RAINER, Mastermind, CodeBreaker. One variant used to be published at the 
 time of the German Democratic Republic (GDR). See: https://www.ddr-museum.de/de/objects/1018340
 
-![Photograph of a privately owned LOGICTRAINER game](picture.png "LOGICTRAINER game")  
-*Photograph of a privately owned LOGICTRAINER game. This project is independent and is not affiliated with the original manufacturer or the DDR 
-Museum.*
+Goal of the game is to guess a secret code with a limitted number of trials and limitted number of feedbacks for each trial. Feedback is expressed by 
+black and white pins:
+ - Black pin: correct color in correct position
+ - White pin: correct color in wrong position
+ - Blank: wrong color
+
+![Photograph of a privately owned LOGICT RAINER game](picture.png "LOGIC TRAINER game")  
+*(Photograph of a privately owned LOGIC TRAINER board game. This project is independent and is not affiliated with the original manufacturer or the 
+DDR Museum.)*
 
 The Apache-2.0 license applies to this project's source code. It does not grant rights to third-party names, trademarks, logos, packaging artwork, or 
 other material that may appear in the photograph.
 
 ## Develop locally
 
-Run `npm ci` and `npm start`, then open the URL printed by the Angular CLI.
-The preview renders the same `<logic-trainer>` custom element that consumers
-will use. The starter component lives in `src/logic-trainer.component.ts`.
+ - Run `npm run start`, then open the URL printed by the Angular CLI
+ - The preview renders the same `<logic-trainer>` custom element that consumers will use. The starter component lives in 
+   `src/logic-trainer.component.ts`
 
 ## Use the web component
 
@@ -29,29 +35,48 @@ Import the package once in your browser entry point:
 import '@pax523/logic-trainer';
 ```
 
-Then add the element to your page:
+Then add the element to your page (including event listeners if necessary):
 
 ```html
-<logic-trainer></logic-trainer>
+<logic-trainer
+        (game-started)="onStarted()"
+        (game-code-guess-made)="onGuessMade($event)"
+        (game-won)="onWon($event)"
+        (game-lost)="onLost($event)"></logic-trainer>
 ```
 
-For a plain HTML site, copy the built `main.js` to your site and serve it
-as a module:
+For a plain HTML site, copy the built `main.js` to your site and serve it as a module:
 
 ```html
 <script type="module" src="./main.js"></script>
 <logic-trainer></logic-trainer>
+
+<script>
+    const game = document.querySelector('logic-trainer');
+
+    game.addEventListener('game-started', () => {
+        console.log('The game started');
+    });
+
+    game.addEventListener('game-code-guess-made', (event) => {
+        console.log('Guess: ', event.detail);
+    });
+
+    game.addEventListener('game-won', (event) => {
+        console.log('Winning code:', event.detail);
+    });
+
+    game.addEventListener('game-lost', (event) => {
+        console.log('Winning code: ', event.detail);
+    });
+</script>
 ```
 
 ## Pack and publish
 
-Run `npm pack` to build the component and create a tarball you can install
-in a consumer project. The browser entry point is
-`dist/logic-trainer/browser/main.js` and includes the Angular runtime.
-
-Before publishing, make sure `package.json` names the package
-`@pax523/logic-trainer`. Sign in with `npm login` if needed, then run
-`npm publish --access public`.
+ - Run `npm pack` to build the component and create a tarball you can install in a consumer project. The browser entry point is  
+   `dist/logic-trainer/browser/main.js` and includes the Angular runtime.
+ - For publishing, sign in with `npm login` if needed, then run `npm publish --access public`
 
 ## Test the deployment
 

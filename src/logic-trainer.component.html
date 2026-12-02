@@ -1,7 +1,7 @@
 <span class="content">
     <div class="button-panel">
-        <div class="button" (click)="openProjectWebsite()">{{ characterForInfo }}</div>
-        <div class="button" (click)="restartGame()">{{ characterForReload }}</div>
+        <div class="button" title="Visit the project page" (click)="openProjectWebsite()">{{ characterForInfo }}</div>
+        <div class="button" title="Restart the game" (click)="restartGame()">{{ characterForReload }}</div>
         <span class="button check-box-button">
             <input #allowDuplicatesInput id="allowDuplicatesInput" type="checkbox" (change)="allowDuplicates = allowDuplicatesInput.checked">
             <label for="allowDuplicatesInput">Allow duplicates</label>

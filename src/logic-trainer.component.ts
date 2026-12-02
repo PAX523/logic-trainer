@@ -28,9 +28,9 @@ export class LogicTrainerComponent implements GameEventListener {
 
     protected readonly maximumGuesses = 7;
 
-    protected readonly characterForInfo = '🛈';
+    protected readonly characterForInfo = 'ℹ';
 
-    protected readonly characterForReload = '⟳';
+    protected readonly characterForReload = '↻';
 
     protected readonly characterForSubmit = '↩';
 
