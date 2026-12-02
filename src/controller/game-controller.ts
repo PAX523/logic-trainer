@@ -13,8 +13,8 @@ export class GameController implements WorkflowController {
         this.state.allowDuplicates = value;
     }
 
-    get lastGuess() {
-        return this.state.guesses?.length > 0 ? this.state.guesses[this.state.guesses.length - 1].guess : undefined;
+    get previousGuesses() {
+        return this.state.guesses;
     }
 
     constructor(codeLength = GameState.DEFAULT_CODE_LENGTH,

@@ -18,6 +18,14 @@ export class LogicTrainerComponent implements GameEventListener {
 
     private readonly codeLength = 4;
 
+    protected readonly maximumGuesses = 7;
+
+    protected readonly characterForSubmit = '↩';
+
+    protected readonly characterForPrevious = '▲';
+
+    protected readonly characterForNext = '▼';
+
     protected get allowDuplicates() {
         return this.controller.allowDuplicates;
     }
@@ -28,13 +36,65 @@ export class LogicTrainerComponent implements GameEventListener {
 
     private readonly initialFirstGuess = CodeUtils.randomCode(this.codeLength, false);
 
-    private controller = new GameController(this.codeLength, false, 7, this);
+    protected gameWon = false;
 
-    protected get lastGuess() {
-        return this.controller.lastGuess || this.initialFirstGuess;
+    protected gameLost = false;
+
+    protected get gameEnded() {
+        return this.gameWon || this.gameLost;
+    }
+
+    private controller = new GameController(this.codeLength, false, this.maximumGuesses, this);
+
+    protected get previousGuesses() {
+        return this.controller.previousGuesses;
+    }
+
+    private _currentGuess: CodeColors[] = this.initialFirstGuess;
+
+    protected get currentGuess() {
+        return this._currentGuess;
+    }
+
+    protected get correctCode() {
+        return this.controller.code();
+    }
+
+    protected get remainingGuessesCount() {
+        const extra = this.gameEnded ? 0 : 1;
+        const remaining = Math.max(0, this.maximumGuesses - this.controller.previousGuesses.length - extra);
+        return Array.from({length: remaining}, (_, index) => index);
+    }
+
+    protected restartGame() {
+        this.controller.restart();
+    }
+
+    protected previousColor(index: number) {
+        this.changeColor(index, true);
+    }
+
+    protected nextColor(index: number) {
+        this.changeColor(index, false);
+    }
+
+    private changeColor(index: number, previousElseNext: boolean) {
+        const colors = Object.values(CodeColors) as CodeColors[]
+        const currentColor = this._currentGuess[index];
+        const currentColorIndex = colors.indexOf(currentColor);
+        const incrementor = previousElseNext ? -1 : 1;
+        const newColorIndex = (currentColorIndex + incrementor + colors.length) % colors.length;
+
+        this._currentGuess[index] = colors[newColorIndex];
+    }
+
+    protected addGuess() {
+        this.controller.doGuess(this._currentGuess);
     }
 
     started() {
+        this.gameWon = false;
+        this.gameLost = false;
         this.onStarted.emit();
     }
 
@@ -43,10 +103,12 @@ export class LogicTrainerComponent implements GameEventListener {
     }
 
     finishedAsWon(code: CodeColors[]) {
+        this.gameWon = true;
         this.onWon.emit(code);
     }
 
     finishedAsLost(code: CodeColors[]) {
+        this.gameLost = true;
         this.onLost.emit(code);
     }
 }

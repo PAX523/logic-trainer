@@ -1,27 +1,102 @@
-<div>
+<span class="content">
     <div class="button-panel">
-        <div class="button">⟳</div>
-        <span class="button">
+        <div class="button reload-button" (click)="restartGame()">⟳</div>
+        <span class="button check-box-button">
             <input #allowDuplicatesInput id="allowDuplicatesInput" type="checkbox" (change)="allowDuplicates = allowDuplicatesInput.checked">
             <label for="allowDuplicatesInput">Allow duplicates</label>
         </span>
     </div>
 
     <div class="input-panel">
-        @let currentGuess = lastGuess;
-        <div class="feedback">
-            <span class="marble" style="background-color: aliceblue"></span>
-            <span class="marble" style="background-color: aliceblue"></span>
-            <span class="marble" style="background-color: aliceblue"></span>
-            <span class="marble" style="background-color: aliceblue"></span>
+        @let userGuess = currentGuess;
+
+        <!-- print all previous guesses -->
+        @for (guess of previousGuesses; track $index) {
+            <div class="row">
+                <div class="feedback">
+                    @for (code of guess.feedback; track $index) {
+                        <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
+                    }
+                </div>
+
+                <div class="previous-code">
+                    @for (code of userGuess; track $index) {
+                        <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
+                    }
+                </div>
+
+                <div class="button" [style.visibility]="'hidden'">{{ characterForSubmit }}</div>
+            </div>
+        }
+
+        <!-- print input field for next guess -->
+        @let digitsCount = [0, 1, 2, 3];
+
+        @if (!gameEnded) {
+            <div class="row">
+                <div class="feedback" [style.visibility]="'hidden'">
+                @for (_ of digitsCount; track $index) {
+                    <span class="marble"></span>
+                }
+                </div>
+                <div class="code-inputs">
+                    @for (codeIndex of digitsCount; track $index) {
+                        <span class="small-button" title="Previous color" (click)="previousColor(codeIndex)">{{ characterForPrevious }}</span>
+                    }
+
+                    @for (code of userGuess; track $index) {
+                        <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
+                    }
+
+                    @for (codeIndex of digitsCount; track $index) {
+                        <span class="small-button" title="Next color" (click)="nextColor(codeIndex)">{{ characterForNext }}</span>
+                    }
+                </div>
+                <div class="button" title="Put guess" (click)="addGuess()">{{ characterForSubmit }}</div>
+            </div>
+        }
+
+        <!-- print empty "ghost" guesses -->
+        @let remainingCount = remainingGuessesCount;
+        @for (_ of remainingCount; track $index) {
+            <div class="row">
+                <div class="feedback">
+                    @for (_ of digitsCount; track $index) {
+                        <span class="marble" style="background-color: aliceblue"></span>
+                    }
+                </div>
+
+                <div class="future-code">
+                    @for (_ of digitsCount; track $index) {
+                        <span class="marble" style="background-color: aliceblue"></span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- display when game ended-->
+    @if (gameLost) {
+        <div class="status-bar">
+            <span class="message">Game lost:</span>
+
+            <div class="row">
+                @for (code of correctCode; track $index) {
+                    <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
+                }
+            </div>
         </div>
-        <div class="code-inputs">
-            @for (code of currentGuess; track $index) {
-                <span class="marble"
-                      [style.background]="code"
-                      [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
+    } @else if (gameWon) {
+        <div class="status-bar">
+            <span class="message">Game won!</span>
+        </div>
+    }
+
+    <div class="debug-status-bar" style="display: none">
+        <div class="row">
+            @for (code of correctCode; track $index) {
+                <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
             }
         </div>
-        <div class="button">➤</div>
     </div>
-</div>
+</span>
