@@ -1,5 +1,5 @@
 # LOGIC TRAINER
-Represents an old game which was published under different names: LOGICT RAINER, Mastermind, CodeBreaker. One variant used to be published at the 
+Represents an old game which was published under different names: LOGIC TRAINER, Mastermind, CodeBreaker. One variant used to be published at the 
 time of the German Democratic Republic (GDR). See: https://www.ddr-museum.de/de/objects/1018340
 
 **Demo application:** https://pax523.github.io/logic-trainer/
