@@ -3,9 +3,10 @@ import {noop} from 'rxjs';
 export enum CodeColors {
     RED = '#F00',
     GREEN = '#08b900',
-    BLUE = '#3F75FF',
     YELLOW = '#FF0',
+    BROWN = '#A87C66',
     CYAN = '#0FF',
+    BEIGE = '#F5DEB3',
 }
 
 const colors = Object.values(CodeColors) as CodeColors[];
