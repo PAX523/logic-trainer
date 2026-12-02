@@ -13,6 +13,8 @@ $panel-border: 2px solid whitesmoke;
     display: flex;
     flex-direction: column;
     align-items: center;
+    border: $panel-border;
+    border-radius: 0.5em;
 
     .marble-height {
       height: $marble-size;
@@ -58,8 +60,6 @@ $panel-border: 2px solid whitesmoke;
       align-items: center;
       justify-content: center;
       gap: $grid-gap;
-      border: $panel-border;
-      border-radius: 0.5em;
       margin-bottom: 0.5em;
       padding: 0.25em;
       width: 100%;
@@ -124,8 +124,6 @@ $panel-border: 2px solid whitesmoke;
       flex-direction: column;
       gap: .1em 0;
       align-items: center;
-      border: $panel-border;
-      border-radius: 0.5em;
       margin-top: 0.5em;
       padding: 0.25em;
       width: 100%;
