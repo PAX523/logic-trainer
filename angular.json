@@ -31,6 +31,9 @@
           "options": {
             "buildTarget": "logic-trainer:build:development"
           }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
         }
       }
     }
