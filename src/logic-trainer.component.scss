@@ -36,17 +36,11 @@ $panel-border: 2px solid whitesmoke;
     filter: $marble-basic-filter brightness(1.25);
   }
 
-  .small-button {
-    font-size: $marble-size;
-  }
-
   .hidden-button {
     color: transparent;
   }
 
-  .button, .small-button, .hidden-button {
-    border: 1px solid lightgray;
-    border-radius: 0.25em;
+  .button, .hidden-button {
     align-content: center;
     user-select: none;
     padding: 2px;
@@ -54,7 +48,7 @@ $panel-border: 2px solid whitesmoke;
     text-align: center;
   }
 
-  .button:hover, .small-button:hover {
+  .button:hover {
     filter: opacity(.5);
     cursor: pointer;
 
@@ -73,7 +67,7 @@ $panel-border: 2px solid whitesmoke;
     }
   }
 
-  .button:active, .small-button:active {
+  .button:active {
     filter: blur(1px);
   }
 
@@ -86,6 +80,11 @@ $panel-border: 2px solid whitesmoke;
     padding: 0.25em;
     width: 100%;
     background: whitesmoke;
+
+    .button {
+      border: 1px solid lightgray;
+      border-radius: 0.25em;
+    }
 
     label {
       font-size: .5em;

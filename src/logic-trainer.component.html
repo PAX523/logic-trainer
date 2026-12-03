@@ -4,9 +4,9 @@
         <div class="button" title="Restart the game" (click)="restartGame()">{{ characterForReload }}</div>
         <div class="button" title="Zoom out" (click)="zoom(false)">{{ characterForZoomOut }}</div>
         <div class="button" title="Zoom in" (click)="zoom(true)">{{ characterForZoomIn }}</div>
-        <span class="button check-box-button">
+        <span class="button check-box-button" title="If enabled, the code may contain duplicate colors">
             <input #allowDuplicatesInput id="allowDuplicatesInput" type="checkbox" (change)="allowDuplicates = allowDuplicatesInput.checked">
-            <label for="allowDuplicatesInput">With duplicates</label>
+            <label for="allowDuplicatesInput">Duplicates</label>
         </span>
     </div>
 
