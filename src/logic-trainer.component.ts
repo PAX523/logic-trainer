@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, DOCUMENT, ElementRef, EventEmitter, inject, Output, ViewEncapsulation} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DOCUMENT, ElementRef, EventEmitter, inject, Input, Output, ViewEncapsulation} from '@angular/core';
 import {CodeColors, CodeUtils} from './model/colors';
 import {GameEventListener} from './event/event';
 import {GameController} from './controller/game-controller';
@@ -18,6 +18,10 @@ export class LogicTrainerComponent implements GameEventListener {
     static readonly WEBSITE = packageJson.homepage;
 
     readonly version = packageJson.version;
+
+    @Input('zoom-factor') set zoomFactor(value: number) {
+        this.setZoom(value);
+    }
 
     @Output('game-started') readonly onStarted = new EventEmitter<void>();
     @Output('game-code-guess-made') readonly onGuessMade = new EventEmitter<CodeColors[]>();
@@ -98,13 +102,17 @@ export class LogicTrainerComponent implements GameEventListener {
     }
 
     protected zoom(inElseOut: boolean) {
+        if (inElseOut) {
+            this.setZoom(1.1);
+        } else {
+            this.setZoom(.9);
+        }
+    }
+
+    private setZoom(factor: number) {
         const fontSize = this.fontSize;
         if (fontSize !== undefined) {
-            if (inElseOut) {
-                this.fontSize = fontSize * 1.1;
-            } else {
-                this.fontSize = fontSize * 0.9;
-            }
+            this.fontSize = fontSize * factor;
         }
     }
 
