@@ -15,6 +15,7 @@ $panel-border: 2px solid whitesmoke;
     align-items: center;
     border: $panel-border;
     border-radius: 0.5em;
+    padding: 0 2px;
 
     .marble-height {
       height: $marble-size;
@@ -37,12 +38,26 @@ $panel-border: 2px solid whitesmoke;
       font-size: $marble-size;
     }
 
-    .button, .small-button {
+    .hidden-button {
+      color: transparent;
+    }
+
+    .button, .small-button, .hidden-button {
       align-content: center;
       user-select: none;
     }
 
     .button:hover, .small-button:hover {
+      filter: opacity(.5);
+      cursor: pointer;
+
+      > * {
+        cursor: pointer;
+      }
+    }
+
+    .hidden-button:hover {
+      color: unset;
       filter: opacity(.5);
       cursor: pointer;
 

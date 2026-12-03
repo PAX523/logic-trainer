@@ -32,6 +32,8 @@ export class LogicTrainerComponent implements GameEventListener {
 
     protected readonly characterForReload = '↻';
 
+    protected readonly characterForCopy = '⇄';
+
     protected readonly characterForSubmit = '↩';
 
     private readonly document = inject(DOCUMENT);
@@ -95,6 +97,10 @@ export class LogicTrainerComponent implements GameEventListener {
         const newColorIndex = (currentColorIndex + 1 + colors.length) % colors.length;
 
         this._currentGuess[index] = colors[newColorIndex];
+    }
+
+    protected setOldGuess(guess: CodeColors[]) {
+        this._currentGuess = [...guess];
     }
 
     protected addGuess() {
