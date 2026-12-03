@@ -43,6 +43,8 @@ Then add the element to your page (including event listeners if necessary):
 
 ```html
 <logic-trainer
+        zoom-factor="1"
+
         (game-started)="onStarted()"
         (game-code-guess-made)="onGuessMade($event)"
         (game-won)="onWon($event)"
@@ -73,6 +75,8 @@ For a plain HTML site, copy the built `main.js` to your site and serve it as a m
     game.addEventListener('game-lost', (event) => {
         console.log('Winning code: ', event.detail);
     });
+
+    game.setAttribute('zoom-factor', '0.75'); // to change the default zoom
 </script>
 ```
 
