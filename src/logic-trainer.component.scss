@@ -8,6 +8,7 @@ $panel-border: 2px solid whitesmoke;
 
 :host {
   display: inline-block;
+  font-size: 1.5em;
 }
 
 .content {
@@ -44,8 +45,13 @@ $panel-border: 2px solid whitesmoke;
   }
 
   .button, .small-button, .hidden-button {
+    border: 1px solid lightgray;
+    border-radius: 0.25em;
     align-content: center;
     user-select: none;
+    padding: 2px;
+    min-width: 1em;
+    text-align: center;
   }
 
   .button:hover, .small-button:hover {
@@ -82,7 +88,7 @@ $panel-border: 2px solid whitesmoke;
     background: whitesmoke;
 
     label {
-      font-size: small;
+      font-size: .5em;
       font-weight: bold;
     }
 

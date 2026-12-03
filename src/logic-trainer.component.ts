@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, DOCUMENT, EventEmitter, inject, Output, ViewEncapsulation} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DOCUMENT, ElementRef, EventEmitter, inject, Output, ViewEncapsulation} from '@angular/core';
 import {CodeColors, CodeUtils} from './model/colors';
 import {GameEventListener} from './event/event';
 import {GameController} from './controller/game-controller';
@@ -32,11 +32,18 @@ export class LogicTrainerComponent implements GameEventListener {
 
     protected readonly characterForReload = '↻';
 
+    protected readonly characterForZoomOut = '−';
+
+    protected readonly characterForZoomIn = '+';
+
     protected readonly characterForCopy = '⇄';
 
     protected readonly characterForSubmit = '↩';
 
     private readonly document = inject(DOCUMENT);
+
+    constructor(private readonly host: ElementRef<HTMLElement>) {
+    }
 
     protected get allowDuplicates() {
         return this.controller.allowDuplicates;
@@ -88,6 +95,34 @@ export class LogicTrainerComponent implements GameEventListener {
 
     protected restartGame() {
         this.controller.restart();
+    }
+
+    protected zoom(inElseOut: boolean) {
+        const fontSize = this.fontSize;
+        if (fontSize !== undefined) {
+            if (inElseOut) {
+                this.fontSize = fontSize * 1.1;
+            } else {
+                this.fontSize = fontSize * 0.9;
+            }
+        }
+    }
+
+    get fontSize() {
+        const valueWithUnit = getComputedStyle(this.host.nativeElement).fontSize;
+        if (valueWithUnit !== undefined) {
+            return parseFloat(valueWithUnit);
+        }
+
+        return undefined;
+    }
+
+    private set fontSize(value: number | undefined) {
+        if (value === undefined) {
+            return;
+        }
+
+        this.host.nativeElement.style.fontSize = `${value}px`;
     }
 
     protected nextColor(index: number) {

@@ -19,4 +19,8 @@ describe('LogicTrainerComponent', () => {
     it('should create', () => {
         expect(component).toBeTruthy();
     });
+
+    it('component font size is available and in pixels', () => {
+        expect(component.fontSize).toBeGreaterThan(10);
+    });
 });

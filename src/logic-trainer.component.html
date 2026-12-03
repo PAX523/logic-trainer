@@ -2,9 +2,11 @@
     <div class="button-panel">
         <div class="button" title="Visit the project page" (click)="openProjectWebsite()">{{ characterForInfo }}</div>
         <div class="button" title="Restart the game" (click)="restartGame()">{{ characterForReload }}</div>
+        <div class="button" title="Zoom out" (click)="zoom(false)">{{ characterForZoomOut }}</div>
+        <div class="button" title="Zoom in" (click)="zoom(true)">{{ characterForZoomIn }}</div>
         <span class="button check-box-button">
             <input #allowDuplicatesInput id="allowDuplicatesInput" type="checkbox" (change)="allowDuplicates = allowDuplicatesInput.checked">
-            <label for="allowDuplicatesInput">Allow duplicates</label>
+            <label for="allowDuplicatesInput">With duplicates</label>
         </span>
     </div>
 
