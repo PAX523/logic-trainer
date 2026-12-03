@@ -8,154 +8,154 @@ $panel-border: 2px solid whitesmoke;
 
 :host {
   display: inline-block;
+}
 
-  .content {
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: $panel-border;
+  border-radius: 0.5em;
+  padding: 0 2px;
+
+  .marble-height {
+    height: $marble-size;
+  }
+
+  .marble {
+    width: $marble-size;
+    height: $marble-size;
+    border-radius: 50%;
+    cursor: pointer;
+    filter: $marble-basic-filter;
+    user-select: none;
+  }
+
+  .marble:hover {
+    filter: $marble-basic-filter brightness(1.25);
+  }
+
+  .small-button {
+    font-size: $marble-size;
+  }
+
+  .hidden-button {
+    color: transparent;
+  }
+
+  .button, .small-button, .hidden-button {
+    align-content: center;
+    user-select: none;
+  }
+
+  .button:hover, .small-button:hover {
+    filter: opacity(.5);
+    cursor: pointer;
+
+    > * {
+      cursor: pointer;
+    }
+  }
+
+  .hidden-button:hover {
+    color: unset;
+    filter: opacity(.5);
+    cursor: pointer;
+
+    > * {
+      cursor: pointer;
+    }
+  }
+
+  .button:active, .small-button:active {
+    filter: blur(1px);
+  }
+
+  .button-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $grid-gap;
+    margin-bottom: 0.5em;
+    padding: 0.25em;
+    width: 100%;
+    background: whitesmoke;
+
+    label {
+      font-size: small;
+      font-weight: bold;
+    }
+
+    .check-box-button {
+      display: flex;
+      align-items: center;
+      gap: 0 .1em
+    }
+  }
+
+  .input-panel {
     display: flex;
     flex-direction: column;
+    gap: $grid-gap;
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 0 $grid-gap;
+
+      .feedback {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        grid-gap: $grid-gap;
+        border: $panel-border;
+        padding: $marble-container-padding;
+        border-radius: $marble-container-border-radius;
+      }
+
+      .previous-code, .future-code {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: $grid-gap;
+        align-items: center;
+        border: $panel-border;
+        padding: $marble-container-padding;
+        border-radius: $marble-container-border-radius;
+      }
+
+      .code-inputs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0 $grid-gap;
+        justify-items: center;
+        align-items: center;
+        border: $panel-border;
+        padding: $marble-container-padding;
+        border-radius: $marble-container-border-radius;
+      }
+    }
+  }
+
+  .status-bar, .debug-status-bar {
+    display: flex;
+    flex-direction: column;
+    gap: .1em 0;
     align-items: center;
-    border: $panel-border;
-    border-radius: 0.5em;
-    padding: 0 2px;
+    background: whitesmoke;
+    margin-top: 0.5em;
+    padding: 0.25em;
+    width: 100%;
+    font-weight: bold;
+    user-select: none;
 
-    .marble-height {
-      height: $marble-size;
+    .message {
+      filter: drop-shadow(.5em 0 .5em black);
     }
 
-    .marble {
-      width: $marble-size;
-      height: $marble-size;
-      border-radius: 50%;
-      cursor: pointer;
-      filter: $marble-basic-filter;
-      user-select: none;
-    }
-
-    .marble:hover {
-      filter: $marble-basic-filter brightness(1.25);
-    }
-
-    .small-button {
-      font-size: $marble-size;
-    }
-
-    .hidden-button {
-      color: transparent;
-    }
-
-    .button, .small-button, .hidden-button {
-      align-content: center;
-      user-select: none;
-    }
-
-    .button:hover, .small-button:hover {
-      filter: opacity(.5);
-      cursor: pointer;
-
-      > * {
-        cursor: pointer;
-      }
-    }
-
-    .hidden-button:hover {
-      color: unset;
-      filter: opacity(.5);
-      cursor: pointer;
-
-      > * {
-        cursor: pointer;
-      }
-    }
-
-    .button:active, .small-button:active {
-      filter: blur(1px);
-    }
-
-    .button-panel {
+    .row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: $grid-gap;
-      margin-bottom: 0.5em;
-      padding: 0.25em;
-      width: 100%;
-      background: whitesmoke;
-
-      label {
-        font-size: small;
-        font-weight: bold;
-      }
-
-      .check-box-button {
-        display: flex;
-        align-items: center;
-        gap: 0 .1em
-      }
-    }
-
-    .input-panel {
-      display: flex;
-      flex-direction: column;
-      gap: $grid-gap;
-
-      .row {
-        display: flex;
-        align-items: center;
-        gap: 0 $grid-gap;
-
-        .feedback {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          grid-template-rows: repeat(2, 1fr);
-          grid-gap: $grid-gap;
-          border: $panel-border;
-          padding: $marble-container-padding;
-          border-radius: $marble-container-border-radius;
-        }
-
-        .previous-code, .future-code {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: $grid-gap;
-          align-items: center;
-          border: $panel-border;
-          padding: $marble-container-padding;
-          border-radius: $marble-container-border-radius;
-        }
-
-        .code-inputs {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0 $grid-gap;
-          justify-items: center;
-          align-items: center;
-          border: $panel-border;
-          padding: $marble-container-padding;
-          border-radius: $marble-container-border-radius;
-        }
-      }
-    }
-
-    .status-bar, .debug-status-bar {
-      display: flex;
-      flex-direction: column;
-      gap: .1em 0;
-      align-items: center;
-      background: whitesmoke;
-      margin-top: 0.5em;
-      padding: 0.25em;
-      width: 100%;
-      font-weight: bold;
-      user-select: none;
-
-      .message {
-        filter: drop-shadow(.5em 0 .5em black);
-      }
-
-      .row {
-        display: flex;
-        align-items: center;
-        gap: 0 $grid-gap;
-      }
+      gap: 0 $grid-gap;
     }
   }
 }
