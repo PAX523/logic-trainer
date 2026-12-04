@@ -2,7 +2,7 @@ import {noop} from 'rxjs';
 
 export enum CodeColors {
     RED = '#F00',
-    GREEN = '#75FA61',
+    GREEN = '#21FF00',
     YELLOW = '#FF0',
     BROWN = '#A87C66',
     CYAN = '#0FF',

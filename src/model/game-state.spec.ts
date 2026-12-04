@@ -46,7 +46,7 @@ describe('GameState', () => {
         expect(sut.guesses?.length).toEqual(0);
         expect(sut.codeDetected).toBeFalsy();
 
-        sut.addGuess([CodeColors.CYAN]);
+        sut.addGuess([CodeColors.BROWN]);
         expect(sut.guesses?.length).toEqual(1);
         expect(sut.codeDetected).toBeFalsy();
 
