@@ -45,7 +45,7 @@
                 <div class="code-inputs">
                     @for (code of userGuess; track $index) {
                         <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"
-                              (click)="nextColor($index)"></span>
+                              (click)="changeInputCodeColor($index)"></span>
                     }
                 </div>
                 <div class="button" title="Put guess" (click)="addGuess()">{{ characterForSubmit }}</div>
@@ -85,7 +85,8 @@
     <div class="debug-status-bar" style="display: none">
         <div class="row">
             @for (code of correctCode; track $index) {
-                <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"></span>
+                <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"
+                      (click)="changeSecretCodeColor($index)"></span>
             }
         </div>
     </div>

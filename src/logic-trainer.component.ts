@@ -133,13 +133,21 @@ export class LogicTrainerComponent implements GameEventListener {
         this.host.nativeElement.style.fontSize = `${value}px`;
     }
 
-    protected nextColor(index: number) {
+    protected changeInputCodeColor(index: number) {
+        this.nextColor(index, this._currentGuess);
+    }
+
+    protected changeSecretCodeColor(index: number) {
+        this.nextColor(index, this.controller.code());
+    }
+
+    protected nextColor(index: number, code: CodeColors[]) {
         const colors = Object.values(CodeColors) as CodeColors[]
-        const currentColor = this._currentGuess[index];
+        const currentColor = code[index];
         const currentColorIndex = colors.indexOf(currentColor);
         const newColorIndex = (currentColorIndex + 1 + colors.length) % colors.length;
 
-        this._currentGuess[index] = colors[newColorIndex];
+        code[index] = colors[newColorIndex];
     }
 
     protected setOldGuess(guess: CodeColors[]) {
