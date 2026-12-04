@@ -1,9 +1,13 @@
 $grid-gap: .25em;
+
+$input-panel-background: rgba(0, 0, 0, 0.05);
+
 $marble-basic-filter: drop-shadow(2px 4px 6px black);
 $marble-container-border: 1px dotted darkgray;
 $marble-container-border-radius: .5em;
 $marble-container-padding: .25em;
 $marble-size: .75em;
+
 $panel-border-color: whitesmoke;
 $panel-border: 2px solid $panel-border-color;
 $panel-border-radius: 0.5em;
@@ -127,6 +131,7 @@ $status-panel-background: linear-gradient(180deg, transparent 0%, $panel-border-
         border: $panel-border;
         padding: $marble-container-padding;
         border-radius: $marble-container-border-radius;
+        background-color: $input-panel-background;
       }
 
       .previous-code, .future-code {
@@ -137,6 +142,7 @@ $status-panel-background: linear-gradient(180deg, transparent 0%, $panel-border-
         border: $panel-border;
         padding: $marble-container-padding;
         border-radius: $marble-container-border-radius;
+        background-color: $input-panel-background;
       }
 
       .code-inputs {
@@ -148,6 +154,7 @@ $status-panel-background: linear-gradient(180deg, transparent 0%, $panel-border-
         border: $panel-border;
         padding: $marble-container-padding;
         border-radius: $marble-container-border-radius;
+        background-color: $input-panel-background;
       }
     }
   }
