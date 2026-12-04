@@ -4,7 +4,9 @@ $marble-container-border: 1px dotted darkgray;
 $marble-container-border-radius: .5em;
 $marble-container-padding: .25em;
 $marble-size: .75em;
-$panel-border: 2px solid whitesmoke;
+$panel-border-color: whitesmoke;
+$panel-border: 2px solid $panel-border-color;
+$panel-border-radius: 0.5em;
 
 :host {
   display: inline-block;
@@ -16,8 +18,9 @@ $panel-border: 2px solid whitesmoke;
   flex-direction: column;
   align-items: center;
   border: $panel-border;
-  border-radius: 0.5em;
-  padding: 0 2px;
+  border-radius: $panel-border-radius;
+  background: transparent;
+  background: linear-gradient(180deg, $panel-border-color 0%, rgba(255, 255, 255, 1) 35%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 65%, $panel-border-color 100%);
 
   .marble-height {
     height: $marble-size;
@@ -79,7 +82,9 @@ $panel-border: 2px solid whitesmoke;
     margin-bottom: 0.5em;
     padding: 0.25em;
     width: 100%;
-    background: whitesmoke;
+    box-sizing: border-box;
+    border-radius: $panel-border-radius $panel-border-radius 0 0;
+    background: $panel-border-color;
 
     .button {
       border: 1px solid lightgray;
@@ -146,10 +151,12 @@ $panel-border: 2px solid whitesmoke;
     flex-direction: column;
     gap: .1em 0;
     align-items: center;
-    background: whitesmoke;
+    background: $panel-border-color;
     margin-top: 0.5em;
     padding: 0.25em;
     width: 100%;
+    box-sizing: border-box;
+    border-radius: 0 0 $panel-border-radius $panel-border-radius;
     font-weight: bold;
     user-select: none;
 
