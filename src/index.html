@@ -16,6 +16,13 @@
         display: grid;
         place-items: center;
       }
+
+      /* settings for displaying on mobile device  */
+      @media (orientation: portrait), (max-device-width: 1400px) {
+        body {
+          place-items: normal;
+        }
+      }
     </style>
   </head>
   <body>

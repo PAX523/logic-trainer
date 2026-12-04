@@ -189,6 +189,18 @@ $status-panel-background: linear-gradient(180deg, transparent 0%, $panel-border-
 // settings for displaying on mobile device
 @media (orientation: portrait), (max-device-width: 1400px) {
   .content {
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 0;
+
+    .button-panel {
+      border-radius: 0;
+    }
+
+    .status-bar {
+      height: 100%;
+    }
+
     .hidden-button {
       color: lightgray;
     }
