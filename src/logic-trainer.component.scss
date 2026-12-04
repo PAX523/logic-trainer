@@ -1,4 +1,4 @@
-$grid-gap: .5em;
+$grid-gap: .25em;
 $marble-basic-filter: drop-shadow(2px 4px 6px black);
 $marble-container-border: 1px dotted darkgray;
 $marble-container-border-radius: .5em;
@@ -79,7 +79,6 @@ $panel-border-radius: 0.5em;
     align-items: center;
     justify-content: center;
     gap: $grid-gap;
-    margin-bottom: 0.5em;
     padding: 0.25em;
     width: 100%;
     box-sizing: border-box;
@@ -168,6 +167,15 @@ $panel-border-radius: 0.5em;
       display: flex;
       align-items: center;
       gap: 0 $grid-gap;
+    }
+  }
+}
+
+// settings for displaying on mobile device
+@media (orientation: portrait), (max-device-width: 1400px) {
+  .content {
+    .hidden-button {
+      color: lightgray;
     }
   }
 }
