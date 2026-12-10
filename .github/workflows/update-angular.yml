@@ -1,0 +1,88 @@
+name: Update Angular
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-angular
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out default branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Update Angular dependencies
+        run: npx ng update @angular/core @angular/cli
+
+      - name: Check migration changes
+        id: changes
+        run: |
+          unexpected_files="$(git status --porcelain --untracked-files=all | while IFS= read -r line; do
+            path="${line:3}"
+            case "$path" in
+              package.json|package-lock.json) ;;
+              *) printf '%s\n' "$path" ;;
+            esac
+          done)"
+
+          if [[ -n "$unexpected_files" ]]; then
+            printf 'Unexpected files changed by Angular migration:\n%s\n' "$unexpected_files" >&2
+            exit 1
+          fi
+
+          if git diff --quiet -- package.json; then
+            echo 'package_json_changed=false' >> "$GITHUB_OUTPUT"
+            echo 'No package.json changes detected; skipping tests and commit.'
+          else
+            echo 'package_json_changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run tests
+        if: steps.changes.outputs.package_json_changed == 'true'
+        run: npm test -- --watch=false
+
+      - name: Get Angular versions
+        if: success() && steps.changes.outputs.package_json_changed == 'true'
+        id: versions
+        run: |
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const fs = require('node:fs');
+          const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+
+          for (const [name, packageName] of [['core', '@angular/core'], ['cli', '@angular/cli']]) {
+            const version = lock.packages?.[`node_modules/${packageName}`]?.version;
+            if (!version) {
+              throw new Error(`Missing ${packageName} version in package-lock.json`);
+            }
+            console.log(`${name}=${version}`);
+          }
+          NODE
+
+      - name: Commit and push dependency updates
+        if: success() && steps.changes.outputs.package_json_changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package.json package-lock.json
+          git commit -m "Migrate to Angular ${{ steps.versions.outputs.core }} and Angular build tools ${{ steps.versions.outputs.cli }}"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
