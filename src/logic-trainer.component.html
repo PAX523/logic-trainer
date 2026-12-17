@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    <div class="debug-status-bar" style="display: none">
+    <div #debugStatusBar class="debug-status-bar" style="display: none">
         <div class="row">
             @for (code of correctCode; track $index) {
                 <span class="marble" [style.background]="`radial-gradient(circle, ${code} 0%, #424242 100%)`"
